@@ -3,15 +3,14 @@ name: Update pi-web
 # 把 packages/pi-web/README 的升级流程自动化成「开一个可合并的 PR」。版本号 + 三个
 # FOD hash（src、npmDeps、next/font 的离线字体 FOD）全部委托给
 # dev/pi-web/upgrade.sh（本地与 CI 同一套实现）。pi-web 走 npm 路线：上游 tag 自带
-# package-lock.json，仓库内不存 lock 副本，所以这里没有 lockfile 转译、
-# allowBuilds、幽灵依赖那几段（对照 update-pi-web-ui.yml）。
+# package-lock.json，仓库内不存 lock 副本，所以这里没有 lockfile 转译环节。
 #
 # 验证只做 nix build + nix run 自检，全量 flake check 交给 PR 上的 ci.yml，
 # 不在这里重复跑 VM 测试。
 
 on:
   schedule:
-    # 04:00 UTC / 12:00 北京时间；与 pi-web-ui 的 03:00 错开，避免同时占满 runner
+    # 04:00 UTC / 12:00 北京时间
     - cron: "0 4 * * *"
   workflow_dispatch:
     inputs:
@@ -25,7 +24,7 @@ on:
         default: false
 
 concurrency:
-  # 与 pi-web-ui 的更新任务互不影响：各自串行、各自复用分支
+  # 串行执行、复用分支
   group: update-pi-web
   cancel-in-progress: false
 

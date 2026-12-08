@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # 一键升级 pi-web 到上游最新 tag，自动迭代到构建通过并做验证。
 #
-# 与 dev/pi-web-ui/upgrade.sh 是姊妹脚本，但 pi-web 走 npm 路线，环节少一截：
-# 上游 tag 自带 package-lock.json，仓库内不存 lock 副本，因此没有
-# pnpm import 转译、没有 allowBuilds、也没有幽灵依赖（publicHoistPattern）这一说。
+# pi-web 走上游 tag 的 npm lock 路线：上游 tag 自带 package-lock.json，
+# 仓库内不存 lock 副本，因此没有 lock 转译环节。
 #
 # 每一轮失败自动修复后重试：
 #   1. git ls-remote 探测上游最新 semver tag，写回 package.nix 的 version

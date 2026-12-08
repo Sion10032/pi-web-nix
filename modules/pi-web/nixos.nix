@@ -33,8 +33,7 @@ in
       serviceConfig = {
         User = cfg.user;
         Group = config.users.users.${cfg.user}.group;
-        # pi-web 没有独立 dataDir：workspace 就是进程 cwd，故与 pi-web-ui
-        # 同款取服务用户 home
+        # pi-web 没有独立 dataDir：workspace 就是进程 cwd，故取服务用户 home
         WorkingDirectory = home;
         ExecStart = lib.concatStringsSep " " (
           [ "${cfg.package}/bin/pi-web" ] ++ piWebArgs cfg

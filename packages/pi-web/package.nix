@@ -58,7 +58,7 @@ let
     '';
   };
 in
-# 为什么这里走 npm（pi-web-ui 被迫走 pnpm）：pi-web 锁的 @earendil-works/pi-*
+# 为什么这里走 npm：pi-web 锁的 @earendil-works/pi-*
 # 1.4.0 树内 integrity 完整，fetchNpmDeps 不会 panic。上游 tag 自带
 # package-lock.json，仓库内不存 lock 副本：升级只需改 tag + 迭代 hash，没有
 # lock 转译环节（见 dev/pi-web/upgrade.sh）。
@@ -97,8 +97,8 @@ buildNpmPackage {
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
   # @earendil-works/pi-tui 也带预编译 ELF（native/…/linux-platform-x11.node，
   # 链接 libxcb）：那是 pi 终端 TUI 的 X11 后端，Web 服务场景不会加载，
-  # 为它引入整棵 X11 依赖树不值得，故显式忽略（与 pi-web-ui 既有姿态
-  # 一致：它的 pi-tui 同样未 patch，一直靠不加载过关）。
+  # 为它引入整棵 X11 依赖树不值得，故显式忽略（上游的 pi-tui 同样未
+  # patch，一直靠不加载过关）。
   autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [ "libxcb.so.1" ];
 
   env.NEXT_TELEMETRY_DISABLED = "1";

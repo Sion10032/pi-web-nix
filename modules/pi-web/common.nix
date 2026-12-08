@@ -4,7 +4,7 @@ let
 in
 {
   # 折叠为环境变量（不含 environment 的用户扩展，那层在调用处 merge）。
-  # 与 pi-web-ui 不同，这里没有 home 参数：pi-web 的选项全是原样字符串
+  # 这里没有 home 参数：pi-web 的选项全是原样字符串
   # （没有 `~` 展开），状态与 workspace 都不由模块决定。
   piWebEnv = cfg:
     (lib.filterAttrs (_: v: v != null) {
@@ -23,8 +23,7 @@ in
       else { PI_WEB_ALLOWED_HOSTS = lib.concatStringsSep "," cfg.allowedHosts; }
     );
 
-  # 无人值守服务场景：一律 --no-open；端口走 CLI flag（与 pi-web-ui 的
-  # --no-browser 风格一致），其余配置面走环境变量。
+  # 无人值守服务场景：一律 --no-open；端口走 CLI flag，其余配置面走环境变量。
   piWebArgs = cfg: [ "--no-open" ] ++ [ "-p" (toString cfg.port) ] ++ cfg.extraArgs;
 
   piWebOptions = {

@@ -4,13 +4,12 @@ Package and NixOS / nix-darwin / home-manager modules for
 [pi-web](https://github.com/agegr/pi-web) — an alternative web UI for the
 [pi coding agent](https://github.com/badlogic/pi-mono), built as a Next.js app.
 
-This is one of the two packages in this repository; see the
-[top-level README](../../README.md) for the overview and for
-[pi-web-ui](../pi-web-ui), the other one.
+This is the only package in this repository; see the
+[top-level README](../../README.md) for the overview.
 
 - flake output: `packages.<system>.pi-web`
 - modules: `nixosModules.pi-web`, `homeManagerModules.pi-web`,
-  `darwinModules.pi-web`; the aggregate modules (`*.all`) import both packages
+  `darwinModules.pi-web`; the `*.all` and `*.default` aliases point at pi-web
 - build route: npm (`buildNpmPackage` + `fetchNpmDeps`) from the GitHub source
   tag, using the tag's own `package-lock.json` — **no lockfile is vendored**
   in this repo
@@ -28,8 +27,7 @@ Add the flake to your inputs:
 }
 ```
 
-Both packages live in this one flake; you only need `services.pi-web` (or the
-aggregate module if you also run [pi-web-ui](../pi-web-ui)).
+The package lives in this flake; you only need `services.pi-web`.
 
 ### NixOS
 
@@ -111,7 +109,7 @@ on macOS):
 ```
 
 There is no `user` option in home-manager — the service runs as the current
-user. As with pi-web-ui, home-manager cannot manage the host firewall: use the
+user. home-manager cannot manage the host firewall: use the
 NixOS module (with `openFirewall = true`) or open the port yourself if you
 change `host` away from loopback.
 
