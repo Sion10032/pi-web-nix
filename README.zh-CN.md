@@ -1,11 +1,9 @@
-# pi-web-ui-nix
+# pi-web-nix
 
 [English](README.md) | **简体中文**
 
 为 [pi coding agent](https://github.com/badlogic/pi-mono) 的 Web UI
 [pi-web](packages/pi-web) 提供 Nix 打包与 NixOS / nix-darwin / home-manager 模块。
-
-仓库名（以及 flake 输入名）仍是 `pi-web-ui-nix`，保留是为了不影响已有配置。
 
 - 上游：[agegr/pi-web](https://github.com/agegr/pi-web)
 - 默认端口：`30141`
@@ -31,9 +29,9 @@
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
   # 或本地开发时：
-  # inputs.pi-web-ui-nix.url = "path:/绝对路径/pi-web-ui-nix";
+  # inputs.pi-web-nix.url = "path:/绝对路径/pi-web-nix";
 }
 ```
 
@@ -41,13 +39,13 @@ NixOS：
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
 
-  outputs = { self, nixpkgs, pi-web-ui-nix }: {
+  outputs = { self, nixpkgs, pi-web-nix }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        pi-web-ui-nix.nixosModules.pi-web
+        pi-web-nix.nixosModules.pi-web
         {
           services.pi-web = {
             enable = true;
@@ -70,7 +68,7 @@ NixOS：
 ## 直接运行
 
 ```console
-$ nix run github:Sion10032/pi-web-ui-nix -- --version
+$ nix run github:Sion10032/pi-web-nix -- --version
 ```
 
 ## 开发
@@ -84,7 +82,7 @@ $ nix develop
 flake 的 `checks` 引用了**不在**公开 flake `inputs` 里的 `home-manager` 与
 `nix-darwin` 输入 —— 它们放在 `dev/private/flake.nix`，评估期通过
 `loadPrivateFlake` 载入（见 `flake.nix`）。这样公开输入图保持最小：拉
-`github:Sion10032/pi-web-ui-nix` 的用户不会下载或评估测试专用输入，而
+`github:Sion10032/pi-web-nix` 的用户不会下载或评估测试专用输入，而
 `nix flake check` 仍能对着真实的 home-manager / nix-darwin 验证模块。同样的
 做法见 [sops-nix](https://github.com/Mic92/sops-nix)（其 `dev/private`）。
 

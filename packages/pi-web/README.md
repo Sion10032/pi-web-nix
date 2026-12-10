@@ -23,7 +23,7 @@ Add the flake to your inputs:
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
 }
 ```
 
@@ -33,13 +33,13 @@ The package lives in this flake; you only need `services.pi-web`.
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
 
-  outputs = { self, nixpkgs, pi-web-ui-nix }: {
+  outputs = { self, nixpkgs, pi-web-nix }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        pi-web-ui-nix.nixosModules.pi-web
+        pi-web-nix.nixosModules.pi-web
         {
           services.pi-web = {
             enable = true;
@@ -59,13 +59,13 @@ configured `user`.
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
 
-  outputs = { self, nix-darwin, pi-web-ui-nix }: {
+  outputs = { self, nix-darwin, pi-web-nix }: {
     darwinConfigurations.myhost = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       modules = [
-        pi-web-ui-nix.darwinModules.pi-web
+        pi-web-nix.darwinModules.pi-web
         {
           services.pi-web = {
             enable = true;
@@ -94,13 +94,13 @@ on macOS):
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
 
-  outputs = { self, nixpkgs, home-manager, pi-web-ui-nix }: {
+  outputs = { self, nixpkgs, home-manager, pi-web-nix }: {
     homeConfigurations.me = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
       modules = [
-        pi-web-ui-nix.homeManagerModules.pi-web
+        pi-web-nix.homeManagerModules.pi-web
         { services.pi-web.enable = true; }
       ];
     };
@@ -168,7 +168,7 @@ through the environment, so it is visible via `systemctl show` / `ps e`; use
 ## Running directly
 
 ```console
-$ nix run github:Sion10032/pi-web-ui-nix#pi-web -- --version
+$ nix run github:Sion10032/pi-web-nix#pi-web -- --version
 ```
 
 ## Upgrading to a new upstream version

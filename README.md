@@ -1,13 +1,10 @@
-# pi-web-ui-nix
+# pi-web-nix
 
 **English** | [简体中文](README.zh-CN.md)
 
 Nix packaging and NixOS / nix-darwin / home-manager modules for
 [pi-web](packages/pi-web) — a Next.js web UI for the
 [pi coding agent](https://github.com/badlogic/pi-mono).
-
-The repository (and the flake input) is still named `pi-web-ui-nix`; that name
-is kept so existing configurations keep working.
 
 - Upstream: [agegr/pi-web](https://github.com/agegr/pi-web)
 - Default port: `30141`
@@ -37,9 +34,9 @@ Add the flake to your inputs:
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
   # or, while developing locally:
-  # inputs.pi-web-ui-nix.url = "path:/absolute/path/to/pi-web-ui-nix";
+  # inputs.pi-web-nix.url = "path:/absolute/path/to/pi-web-nix";
 }
 ```
 
@@ -47,13 +44,13 @@ NixOS:
 
 ```nix
 {
-  inputs.pi-web-ui-nix.url = "github:Sion10032/pi-web-ui-nix";
+  inputs.pi-web-nix.url = "github:Sion10032/pi-web-nix";
 
-  outputs = { self, nixpkgs, pi-web-ui-nix }: {
+  outputs = { self, nixpkgs, pi-web-nix }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        pi-web-ui-nix.nixosModules.pi-web
+        pi-web-nix.nixosModules.pi-web
         {
           services.pi-web = {
             enable = true;
@@ -78,7 +75,7 @@ the package README:
 ## Running directly
 
 ```console
-$ nix run github:Sion10032/pi-web-ui-nix -- --version
+$ nix run github:Sion10032/pi-web-nix -- --version
 ```
 
 ## Development
@@ -93,7 +90,7 @@ The flake's `checks` reference `home-manager` and `nix-darwin` inputs that are
 **not** part of the public flake's own `inputs` — they live in
 `dev/private/flake.nix`, a private dev flake loaded at evaluation time via
 `loadPrivateFlake` (see `flake.nix`). This keeps the public input graph
-minimal: users pulling `github:Sion10032/pi-web-ui-nix` do not fetch or evaluate
+minimal: users pulling `github:Sion10032/pi-web-nix` do not fetch or evaluate
 the test-only inputs, while `nix flake check` still exercises the modules
 against real home-manager / nix-darwin. The same pattern is used by
 [sops-nix](https://github.com/Mic92/sops-nix) (see its `dev/private`).
